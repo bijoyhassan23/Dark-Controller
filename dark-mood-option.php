@@ -2,7 +2,7 @@
 /**
  * plugin name: Dark Mood Option
  * description: A simple plugin to add a dark mood option to your WordPress site.
- * version: 1.0
+ * version: 1.2.0
  */
 
 defined( 'ABSPATH' ) or die( 'Direct access not allowed' );
@@ -28,8 +28,8 @@ class DarkMoodOption {
     }
 
     private function define_constants() {
-        if( !defined( 'DARK_MOOD_OPTION_VERSION' ) ) { 
-            define( 'DARK_MOOD_OPTION_VERSION', time() );
+        if( !defined( 'DARK_MOOD_OPTION_VERSION' ) ) {
+            define( 'DARK_MOOD_OPTION_VERSION', '1.2.0' );
         }
         if( !defined( 'DARK_MOOD_OPTION_PLUGIN_DIR' ) ) {
             define( 'DARK_MOOD_OPTION_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
