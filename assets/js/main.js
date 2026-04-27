@@ -1,15 +1,6 @@
 class DarkModeSystem{
-    settings = {
-        toggleClass : 'modeui-toggle',
-        darkMoodAttribute : 'modeui-status',
-        storageKey : 'modeui-theme',
-        defaultMood : 'auto',
-        moodValues : {
-            dark: 'dark',
-            light: 'light',
-            auto: 'auto'
-        }
-    };
+    settings = {};
+
     toggleItems = [];
     darkMoodAttributeItems = [];
     currentTheme = null;
@@ -18,7 +9,24 @@ class DarkModeSystem{
     constructor(updateSettings = {}) {
         if (DarkModeSystem.instance) return DarkModeSystem.instance;
         DarkModeSystem.instance = this;
-        this.settings = { ...this.settings, ...updateSettings };
+        
+        // Get settings from WordPress or use defaults
+        const defaultSettings = {
+            toggleClass : 'modeui-toggle',
+            darkMoodAttribute : 'modeui-status',
+            storageKey : 'modeui-theme',
+            defaultMood : 'auto',
+            moodValues : {
+                dark: 'dark',
+                light: 'light',
+                auto: 'auto'
+            }
+        };
+        
+        // Use WordPress settings if available, otherwise use defaults
+        const wpSettings = typeof darkMoodSettings !== 'undefined' ? darkMoodSettings : {};
+        this.settings = { ...defaultSettings, ...wpSettings, ...updateSettings };
+        
         window.addEventListener('DOMContentLoaded', this.init.bind(this));
     }
 
